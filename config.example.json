@@ -1,0 +1,10 @@
+{
+  "api_key": "YOUR_RUNNINGHUB_API_KEY_HERE",
+  "upscale_1080p": {
+    "webapp_id": "2098790412247982081",
+    "width": 1920,
+    "height": 1080,
+    "model": "Iris [iris-3]",
+    "instance_type": "plus"
+  }
+}

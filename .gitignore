@@ -1,0 +1,23 @@
+# Local secrets & credentials (NEVER commit!)
+config.json
+runninghub_config.json
+.env
+.env.*
+*.key
+*.pem
+
+# Generated media & temp outputs
+outputs/
+*.mp4
+*.mov
+*.wav
+*.mp3
+qc_*.jpg
+
+# Python caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+Thumbs.db
