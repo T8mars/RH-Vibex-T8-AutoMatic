@@ -1,23 +1,46 @@
 # Local secrets & credentials (NEVER commit!)
 config.json
+local_config*.json
 runninghub_config.json
+mcp_config.json
+mcp.json
+.mcp.json
 .env
 .env.*
 *.key
 *.pem
+*secret*
+*token*
+*credential*
+*.bak
 
-# Generated media & temp outputs
+# Generated media, manifests & temp outputs
 outputs/
+_archive_prev/
+uploads/
+wave*.json
+prompts_manifest*.json
+image_prompts*.json
+*.zip
+*.part
 *.mp4
 *.mov
+*.mkv
+*.webm
 *.wav
 *.mp3
+*.ogg
+*.pcm
+*.srt
 qc_*.jpg
 
-# Python caches
+# Python caches & IDE / OS files
 __pycache__/
 *.py[cod]
 .venv/
 venv/
+.vscode/
+.idea/
 .DS_Store
 Thumbs.db
+desktop.ini
