@@ -34,9 +34,10 @@
 - **独立音频工作台（`音频生成` · V5.1 新增）**：支持 `国内 Doubao` / `海外宽审 Dola` 双线路、`0 / 5` 并发，内置 **4 大模式**：`音频生成`（人声/音效/音乐最长 6 分钟）、`视频配音`、`视频翻配`（**30 国语言 + `.srt` 字幕**）、`音频分轨`（拆人声/BGM/音效最多 6 轨）。
 - **剧本分镜 & 广场 & 资产库**：对话式 `剧本分镜导演`、资产库一次批量零弹窗上传、`作品广场` 一键复制同款、`/task-logs` SPA 导航避坑。
 
-### 引擎 2：真真 AI（ZhenZhen AI / ZZAI · 官方 MCP 直连）
-- **控制台与文档**：[https://www.zzai.app/console/agent-connect](https://www.zzai.app/console/agent-connect)（MCP 主端点：`https://www.zzai.app/mcp`，备用镜像：`https://api.seedance.nz/mcp`）
+### 引擎 2：真真 AI（ZhenZhen AI / ZZAI · 官方 MCP 直连 + Suno v6 音乐 API）
+- **控制台与文档**：[https://www.zzai.app/console/agent-connect](https://www.zzai.app/console/agent-connect)（MCP 主端点：`https://www.zzai.app/mcp`，备用镜像：`https://api.seedance.nz/mcp`，AI 完整 API 文档：`https://api.seedance.nz/docs/llms.txt`）
 - **23 个官方 MCP 工具**：覆盖 400+ 模型检索、生成前 `estimate_cost` 精确估价、生图 / 视频 / 音频生成、本地素材上传与 URL 导入、以及 12 个无限画布工作流工具。
+- **Suno v6 定制配乐生成（`suno-generation`）**：支持直调 `POST https://api.seedance.nz/v1/music/generations`（`version: "v6"` / `v6-wild` / `v6-mini`，见 [references/seedance-suno-v6-guide.md](./references/seedance-suno-v6-guide.md) 与 [scripts/suno_v6_generate.py](./scripts/suno_v6_generate.py)），自动轮询下载双轨 MP3 并分析 BPM / Drop / 节拍点。
 - **一键本地安装与连通性校验脚本**（⚠️ 注意：传入的是 `/console/agent-connect` 创建的 **Agent Token**，而非普通 `sk-` REST API Key；也可不传 `--token` 走 OAuth 授权，或加 `--prompt-token` 隐式输入防进命令历史）：
   ```bash
   # Google Antigravity（安全原子写入 ~/.gemini/config/mcp_config.json，绝不入库）
@@ -139,11 +140,13 @@ RH-Vibex-T8-AutoMatic/
 ├── .gitignore                               # 严密屏蔽密钥、Token、MCP 配置、压缩包与大媒体
 ├── references/
 │   ├── zzai-mcp-guide.md                    # 真真 AI (ZZAI) 官方 MCP 接入、23 工具与排错手册
+│   ├── seedance-suno-v6-guide.md            # Seedance / 真真 AI · Suno v6 音乐生成 API 指南
 │   ├── full-platform-catalog.md             # VibeX V5.1 全功能参数目录（12视频+17生图+4音频+分镜/MCP）
 │   ├── subagent-templates.md                # 输入/输出契约 + 资产库/视频/生图/音频/分镜子代理模板
 │   └── prompt-engineering-playbook.md       # 中英视频口播 / 生图 / 音频工作台提示词避坑手册
 └── scripts/
     ├── install_zzai_mcp.py                  # 真真 AI MCP 一键安全本地安装与 --verify 校验脚本
+    ├── suno_v6_generate.py                  # Suno v6 音乐一键生成 + BPM/Drop 节拍分析脚本
     ├── vibex_wave_postprocess.py            # 并发下载 + 去重积分查询 + Topaz 1080P 超分
     └── qc_contact_sheet.py                  # 视频/图像批量体检 + 抽帧拼图质检
 ```

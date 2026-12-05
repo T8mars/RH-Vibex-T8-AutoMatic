@@ -136,6 +136,8 @@ flowchart TD
 ## 四、内置脚本与完整参考文档
 
 - **真真 AI（ZZAI）官方 MCP 接入、23 工具手册与排错指南**：[references/zzai-mcp-guide.md](./references/zzai-mcp-guide.md)
+- **Seedance / 真真 AI · Suno v6（`suno-generation`）定制音乐生成 API 指南**：[references/seedance-suno-v6-guide.md](./references/seedance-suno-v6-guide.md)
+- **Suno v6 一键音乐生成 + BPM/Drop 节拍分析脚本（`api.seedance.nz/v1/music/generations`）**：[scripts/suno_v6_generate.py](./scripts/suno_v6_generate.py)
 - **真真 AI MCP 一键安全安装与连通性校验脚本（支持 6 大客户端）**：[scripts/install_zzai_mcp.py](./scripts/install_zzai_mcp.py)
 - **VibeX V5.1 全功能与模型参数目录（12 视频 + 17 生图 + 4 音频 + 分镜/广场/MCP）**：[references/full-platform-catalog.md](./references/full-platform-catalog.md)
 - **浏览器子代理标准模板库（输入/输出 JSON 契约 + 资产库/视频/生图/音频/分镜 + 异常恢复）**：[references/subagent-templates.md](./references/subagent-templates.md)
